@@ -1,0 +1,11 @@
+Push to git command 
+located at 
+
+git.saaflok.com/saaflok/infra-terraform
+
+
+git clone git@git.saaflok.com:saaflok/infra-terraform.git
+# Copy all files from this document into the repo
+git add .
+git commit -m "feat: initial infrastructure repository — Saaflok domain architecture v1.0"
+git push origin main

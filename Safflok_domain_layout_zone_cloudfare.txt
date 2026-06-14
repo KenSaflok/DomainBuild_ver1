@@ -1,0 +1,58 @@
+Root: saaflok.com  (Cloudflare Authoritative Zone)
+│
+├── PRODUCTION SUBDOMAINS
+│   ├── www.saaflok.com              → CNAME → saaflok.com (apex redirect)
+│   ├── api.saaflok.com              → Cloudflare Tunnel (prod API gateway)
+│   ├── cdn.saaflok.com              → CNAME → Cloudflare R2 / CDN
+│   ├── status.saaflok.com           → CNAME → Betteruptime / Statuspage.io
+│   └── docs.saaflok.com             → Cloudflare Pages
+│
+├── BUSINESS & COMMUNICATIONS
+│   ├── mail.saaflok.com             → A record (mail server reference)
+│   ├── smtp.saaflok.com             → A/CNAME (outbound relay)
+│   ├── autodiscover.saaflok.com     → CNAME → autodiscover.outlook.com
+│   ├── autoconfig.saaflok.com       → CNAME → autoconfig endpoint
+│   ├── billing.saaflok.com          → Cloudflare Tunnel (billing portal)
+│   ├── hr.saaflok.com               → Cloudflare Tunnel (Zero Trust gated)
+│   └── erp.saaflok.com              → Cloudflare Tunnel (Zero Trust gated)
+│
+├── MSP / CLIENT PORTALS
+│   ├── portal.saaflok.com           → Cloudflare Tunnel (PSA client portal)
+│   ├── support.saaflok.com          → Cloudflare Tunnel (helpdesk)
+│   ├── remote.saaflok.com           → Cloudflare Tunnel (RMM web console)
+│   ├── diag.saaflok.com             → Cloudflare Tunnel (diagnostic dashboard)
+│   ├── monitor.saaflok.com          → Cloudflare Tunnel (NOC Grafana)
+│   ├── rmm.saaflok.com              → Cloudflare Tunnel (Zero Trust gated)
+│   ├── psa.saaflok.com              → Cloudflare Tunnel (Zero Trust gated)
+│   ├── reports.saaflok.com          → Cloudflare Tunnel (client reports)
+│   └── admin.saaflok.com            → Cloudflare Tunnel (Zero Trust gated)
+│
+├── CLIENT SUBDOMAINS (Delegated Zone)
+│   ├── *.client.saaflok.com         → CNAME → portal-router.saaflok.com
+│   │   ├── acmecorp.client.saaflok.com
+│   │   ├── contoso.client.saaflok.com
+│   │   └── [clientid].client.saaflok.com  (auto-provisioned via Terraform)
+│   ├── [clientid].diag.saaflok.com  → Scoped diagnostic view
+│   └── [clientid].monitor.saaflok.com → Scoped NOC view
+│
+├── INTERNAL / ZERO TRUST
+│   ├── zt.saaflok.com               → WARP enrollment landing (Cloudflare Pages)
+│   ├── vpn.saaflok.com              → Legacy VPN fallback / ZTNA docs
+│   ├── vault.saaflok.com            → Cloudflare Tunnel (HashiCorp Vault)
+│   ├── git.saaflok.com              → Cloudflare Tunnel (GitLab / internal Git)
+│   └── wiki.saaflok.com             → Cloudflare Tunnel (internal KB)
+│
+├── DEVELOPMENT / CI
+│   ├── dev.saaflok.com              → Dev environment root
+│   ├── api.dev.saaflok.com          → Dev API gateway instance
+│   ├── staging.saaflok.com          → Staging environment
+│   └── ci.saaflok.com               → CI/CD dashboard (Zero Trust gated)
+│
+└── EMAIL SECURITY (TXT records — no HTTP)
+    ├── _dmarc.saaflok.com           → TXT (DMARC policy)
+    ├── google._domainkey.saaflok.com → TXT (DKIM — Google Workspace)
+    ├── sendgrid._domainkey.saaflok.com → TXT (DKIM — SendGrid)
+    ├── _mta-sts.saaflok.com         → TXT (MTA-STS policy identifier)
+    ├── _smtp._tls.saaflok.com       → TXT (TLS-RPT reporting)
+    ├── default._bimi.saaflok.com    → TXT (BIMI brand logo)
+    └── mta-sts.saaflok.com          → Hosts /.well-known/mta-sts.txt

@@ -1,0 +1,64 @@
+git.saaflok.com/saaflok/infra-cloudflared
+
+
+infra-cloudflared/
+├── README.md
+├── .gitignore
+│
+├── tunnels/
+│   ├── saaflok-prod-tunnel/
+│   │   ├── config.yml
+│   │   ├── config.staging.yml
+│   │   └── config.dev.yml
+│   ├── saaflok-admin-tunnel/
+│   │   ├── config.yml
+│   │   └── config.staging.yml
+│   ├── saaflok-rmm-tunnel/
+│   │   ├── config.yml
+│   │   └── config.staging.yml
+│   └── saaflok-client-tunnel/
+│       ├── config.yml
+│       └── config.staging.yml
+│
+├── systemd/
+│   ├── cloudflared-prod-replica1.service
+│   ├── cloudflared-prod-replica2.service
+│   ├── cloudflared-admin-replica1.service
+│   ├── cloudflared-admin-replica2.service
+│   ├── cloudflared-rmm-replica1.service
+│   ├── cloudflared-rmm-replica2.service
+│   ├── cloudflared-client-replica1.service
+│   └── cloudflared-client-replica2.service
+│
+├── docker/
+│   ├── docker-compose.prod.yml
+│   ├── docker-compose.admin.yml
+│   ├── docker-compose.rmm.yml
+│   ├── docker-compose.client.yml
+│   └── .env.example
+│
+├── kubernetes/
+│   ├── namespace.yaml
+│   ├── prod-tunnel/
+│   │   ├── deployment.yaml
+│   │   ├── configmap.yaml
+│   │   └── secret.yaml
+│   ├── admin-tunnel/
+│   │   ├── deployment.yaml
+│   │   ├── configmap.yaml
+│   │   └── secret.yaml
+│   ├── rmm-tunnel/
+│   │   ├── deployment.yaml
+│   │   ├── configmap.yaml
+│   │   └── secret.yaml
+│   └── client-tunnel/
+│       ├── deployment.yaml
+│       ├── configmap.yaml
+│       └── secret.yaml
+│
+└── scripts/
+    ├── install-cloudflared.sh
+    ├── deploy-systemd.sh
+    ├── health-check.sh
+    ├── tunnel-status.sh
+    └── rotate-token.sh

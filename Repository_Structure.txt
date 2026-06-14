@@ -1,0 +1,66 @@
+
+
+FILE TREE — infra-terraform/
+infra-terraform/
+├── README.md
+├── .gitignore
+├── .terraform-version
+├── backend.tf
+├── providers.tf
+├── variables.tf
+├── outputs.tf
+├── main.tf
+├── terraform.tfvars.example
+│
+├── environments/
+│   ├── production/
+│   │   ├── main.tf
+│   │   ├── terraform.tfvars
+│   │   └── backend.tf
+│   ├── staging/
+│   │   ├── main.tf
+│   │   └── terraform.tfvars
+│   └── dev/
+│       ├── main.tf
+│       └── terraform.tfvars
+│
+├── modules/
+│   ├── dns-core/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   ├── email-security/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   ├── cloudflare-tunnel/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   ├── zero-trust-app/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   ├── waf-rules/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
+│   └── client-onboarding/
+│       ├── main.tf
+│       ├── variables.tf
+│       └── outputs.tf
+│
+├── scripts/
+│   ├── onboard-client.sh
+│   ├── rotate-dkim.sh
+│   └── tunnel-restart.sh
+│
+└── .github/
+    └── workflows/
+        ├── terraform-plan.yml
+        └── terraform-apply.yml
